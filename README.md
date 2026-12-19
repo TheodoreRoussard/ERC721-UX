@@ -1,3 +1,8 @@
+## Contenu du repo
+
+- **ERC721 101** (contrats Solidity, Foundry) : `src/`, `test/`, `script/` à la racine.
+- **ERC721 UX 101** (dApp Next.js + viem) : voir [`frontend/`](./frontend/README.md).
+
 ## Foundry
 
 **Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
