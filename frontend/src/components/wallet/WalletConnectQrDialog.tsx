@@ -57,12 +57,12 @@ export function WalletConnectQrDialog({ uri, onCancel }: Props) {
         e.preventDefault(); // Échap : on passe par onCancel pour aussi annuler l'appairage
         onCancel();
       }}
-      className="m-auto rounded-xl p-6 shadow-xl backdrop:bg-black/50"
+      className="m-auto rounded-xl bg-surface p-6 text-ink shadow-xl backdrop:bg-black/50"
     >
       <h2 id="wc-dialog-title" className="text-lg font-semibold">
         Scanner avec ton wallet mobile
       </h2>
-      <p className="mt-1 text-sm text-zinc-500">
+      <p className="mt-1 text-sm text-muted">
         Ouvre l&apos;app de ton wallet (MetaMask, Rainbow, Trust…) et scanne ce QR code.
       </p>
 
@@ -71,7 +71,7 @@ export function WalletConnectQrDialog({ uri, onCancel }: Props) {
           <Image src={dataUrl} alt="QR code WalletConnect" width={QR_SIZE} height={QR_SIZE} unoptimized />
         ) : (
           <div
-            className="animate-pulse rounded-lg bg-zinc-100"
+            className="animate-pulse rounded-lg bg-line"
             style={{ width: QR_SIZE, height: QR_SIZE }}
             aria-label="Génération du QR code"
           />
@@ -91,7 +91,7 @@ export function WalletConnectQrDialog({ uri, onCancel }: Props) {
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-md border border-zinc-300 px-3 py-1.5 hover:bg-zinc-50"
+          className="rounded-md border border-line-strong px-3 py-1.5 hover:bg-canvas"
         >
           Annuler
         </button>

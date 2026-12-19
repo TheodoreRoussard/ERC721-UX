@@ -18,6 +18,24 @@ pnpm dev                     # http://localhost:3000
 | `NEXT_PUBLIC_ALCHEMY_API_KEY` | RPC Sepolia (lectures) et Mainnet (ENS). Sans clé : RPC publics, rate-limités. |
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Project ID WalletConnect v2 ([cloud.reown.com](https://cloud.reown.com)). |
 
+## Pages
+
+| Route | Contenu |
+|---|---|
+| `/` | Progression dans l'Evaluator, points, inscription (`submitExercise`) |
+| `/chain-info` | Chain ID du wallet, dernier bloc (temps réel), adresse connectée |
+| `/wrong-network` | Page d'erreur, redirection automatique si le wallet n'est pas sur Sepolia |
+| `/fakeBayc` | Nom, tokens mintés, claim gratuit, validation ex1 |
+| `/fakeBayc/[tokenId]` | Image et attributs du token, état d'erreur si inexistant |
+| `/fakeBayc/gallery/[address]` | Tokens détenus par une adresse, métadonnées et images chargées à l'approche du viewport |
+| `/fakeNefturians` | Prix lu on-chain, achat payable, validation ex2 |
+| `/fakeNefturians/[address]` | Ids des tokens détenus par une adresse |
+| `/fakeMeebits` | Ids signés encore libres, claim par signature, validation ex3 |
+
+Toutes les écritures passent par `useTxAction` : simulation (revert détecté avant de signer),
+signature, attente de minage, puis confirmation avec lien Etherscan ou message d'erreur
+actionnable. Le journal des transactions de la session est affiché en bas de chaque page.
+
 ## Structure
 
 ```

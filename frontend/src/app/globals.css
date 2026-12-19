@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Direction « Registre » : clair, dense, lisible comme un explorateur de blocs.
+ * - Une seule couleur d'accent (bleu) pour l'action principale.
+ * - Bordures en alpha : elles se fondent dans la surface au lieu de s'y poser.
+ * - Neutres légèrement teintés de bleu (hue 255) pour s'accorder à l'accent.
+ * - Couleurs en OKLCH : luminosité perceptuelle cohérente entre teintes.
+ */
+@theme {
+  --color-canvas: oklch(0.985 0.004 255);
+  --color-surface: oklch(1 0 0);
+  --color-ink: oklch(0.23 0.02 255);
+  --color-muted: oklch(0.5 0.02 255);
+  --color-line: oklch(0.23 0.02 255 / 0.1);
+  --color-line-strong: oklch(0.23 0.02 255 / 0.18);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-accent: oklch(0.5 0.17 258);
+  --color-accent-hover: color-mix(in oklch, var(--color-accent) 85%, black);
+  --color-accent-soft: oklch(0.95 0.03 258);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Succès en vert-émeraude, distinct de l'accent bleu : « confirmé » ≠ « action ». */
+  --color-success: oklch(0.52 0.12 160);
+  --color-success-soft: oklch(0.95 0.04 160);
+  --color-danger: oklch(0.53 0.19 27);
+  --color-danger-soft: oklch(0.96 0.03 27);
+  --color-warning: oklch(0.6 0.13 75);
+
+  /* Désactivé : un token dédié plutôt qu'une opacité, contraste prévisible. */
+  --color-disabled: oklch(0.93 0.005 255);
+  --color-disabled-ink: oklch(0.6 0.01 255);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Données on-chain : chiffres à chasse fixe pour qu'ils s'alignent en colonne. */
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

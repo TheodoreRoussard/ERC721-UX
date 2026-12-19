@@ -1,6 +1,8 @@
 "use client";
 
 import { TARGET_CHAIN } from "@/lib/chain";
+import { useEnsName } from "@/hooks/useEnsName";
+import { Button, shortHex } from "@/components/ui";
 import { useWallet, type ConnectorKind } from "./WalletProvider";
 import { WalletConnectQrDialog } from "./WalletConnectQrDialog";
 
@@ -9,13 +11,9 @@ const CONNECTOR_LABEL: Record<ConnectorKind, string> = {
   walletconnect: "WalletConnect",
 };
 
-const button =
-  "rounded-md border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50";
-
-const shortAddress = (address: string) => `${address.slice(0, 6)}…${address.slice(-4)}`;
-
 export function ConnectWallet() {
   const wallet = useWallet();
+  const ens = useEnsName(wallet.address);
   const busy = wallet.status === "connecting";
 
   return (
@@ -23,44 +21,46 @@ export function ConnectWallet() {
       {wallet.status === "connected" && wallet.address ? (
         <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
           {wallet.isWrongChain ? (
-            <>
-              <span className="text-red-600">Mauvais réseau (chain {wallet.chainId})</span>
-              <button type="button" onClick={wallet.switchToSepolia} className={button}>
-                Passer sur {TARGET_CHAIN.name}
-              </button>
-            </>
+            <Button onClick={wallet.switchToSepolia}>Passer sur {TARGET_CHAIN.name}</Button>
           ) : (
-            <span className="text-emerald-700">{TARGET_CHAIN.name}</span>
+            <span className="flex items-center gap-1.5 text-muted">
+              <span aria-hidden className="size-2 rounded-full bg-success" />
+              {TARGET_CHAIN.name}
+            </span>
           )}
-          <span className="font-mono" title={wallet.address}>
-            {shortAddress(wallet.address)}
+          {/* ENS inverse : le nom principal remplace l'hexa quand il existe. */}
+          <span
+            className={ens.data ? "font-medium" : "font-mono"}
+            title={`${wallet.address} · via ${wallet.connector && CONNECTOR_LABEL[wallet.connector]}`}
+          >
+            {ens.data ?? shortHex(wallet.address)}
           </span>
-          <span className="text-zinc-500">
-            via {wallet.connector && CONNECTOR_LABEL[wallet.connector]}
-          </span>
-          <button type="button" onClick={wallet.disconnect} className={button}>
+          <button
+            type="button"
+            onClick={wallet.disconnect}
+            className="text-muted underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline"
+          >
             Déconnecter
           </button>
         </div>
       ) : (
         <div className="flex gap-2">
-          <button
-            type="button"
+          <Button
+            variant="primary"
             onClick={wallet.connectInjected}
             disabled={busy || !wallet.hasInjectedWallet}
             title={wallet.hasInjectedWallet ? undefined : "Aucune extension wallet détectée"}
-            className={button}
           >
-            Wallet navigateur
-          </button>
-          <button type="button" onClick={wallet.connectWalletConnect} disabled={busy} className={button}>
+            Connecter le wallet
+          </Button>
+          <Button onClick={wallet.connectWalletConnect} disabled={busy}>
             WalletConnect
-          </button>
+          </Button>
         </div>
       )}
 
       {wallet.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {wallet.error}
         </p>
       )}
